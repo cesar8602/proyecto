@@ -63,13 +63,11 @@
             cursor: pointer;
             border: 2px solid #e5e7eb;
         }
-
         .option-card:hover {
             border-color: #f43f5e;
             transform: translateY(-2px);
             box-shadow: 0 4px 15px rgba(244, 63, 94, 0.2);
         }
-
         .option-card.selected {
             border-color: #f43f5e;
             background: linear-gradient(135deg, rgba(244, 63, 94, 0.05) 0%, rgba(249, 115, 22, 0.05) 100%);
@@ -84,17 +82,10 @@
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Modal/Popup Styles */
         .modal-overlay {
             background: rgba(0, 0, 0, 0.75);
             backdrop-filter: blur(8px);
@@ -105,14 +96,8 @@
         }
 
         @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            from { opacity: 0; transform: translateY(50px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .price-badge {
@@ -120,345 +105,323 @@
         }
 
         @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
-        }
-
-        .checkmark {
-            color: #10b981;
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
     </style>
 </head>
 <body class="font-sans text-gray-600 antialiased bg-gradient-to-br from-orange-50 via-white to-rose-50 min-h-screen">
 
-    <div id="app" class="min-h-screen">
-        <!-- Header -->
-        <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
-            <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-                <a href="index.html" class="flex items-center gap-2 group">
-                    <span class="text-2xl font-black tracking-tight text-gray-900 group-hover:opacity-80 transition-opacity">
-                        MindFlow<span class="text-rose-500">.</span>
-                    </span>
-                </a>
-                <div class="text-sm font-medium text-gray-500">
-                    Evaluación Cognitiva
-                </div>
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <span class="text-2xl font-black tracking-tight text-gray-900 group-hover:opacity-80 transition-opacity">
+                    MindFlow<span class="text-rose-500">.</span>
+                </span>
+            </a>
+            <div class="text-sm font-medium text-gray-500">Evaluación Cognitiva</div>
+        </div>
+    </header>
+
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-screen" class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white/60 backdrop-blur-sm border border-rose-100 shadow-sm">
+                <span class="text-lg">🧠</span>
+                <span class="text-sm font-semibold text-gray-700">Test validado científicamente</span>
             </div>
-        </header>
 
-        <!-- Pantalla de Bienvenida -->
-        <div id="welcome-screen" class="pt-32 pb-20 px-6">
-            <div class="max-w-4xl mx-auto text-center fade-in">
-                <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white/60 backdrop-blur-sm border border-rose-100 shadow-sm">
-                    <span class="text-lg">🧠</span>
-                    <span class="text-sm font-semibold text-gray-700">Test validado científicamente</span>
-                </div>
+            <h1 class="text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-6 tracking-tight">
+                Evaluación de<br>
+                <span class="gradient-text">Productividad Cognitiva</span>
+            </h1>
 
-                <h1 class="text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-6 tracking-tight">
-                    Evaluación de<br>
-                    <span class="gradient-text">Productividad Cognitiva</span>
-                </h1>
+            <p class="text-xl text-gray-500 mb-12 max-w-2xl mx-auto leading-relaxed">
+                Este test evalúa tus capacidades de razonamiento lógico, memoria de trabajo, atención sostenida y resolución de problemas. Tomarás aproximadamente 15 minutos.
+            </p>
 
-                <p class="text-xl text-gray-500 mb-12 max-w-2xl mx-auto leading-relaxed">
-                    Este test evalúa tus capacidades de razonamiento lógico, memoria de trabajo, atención sostenida y resolución de problemas. Tomarás aproximadamente 15 minutos.
-                </p>
-
-                <div class="bg-white rounded-2xl shadow-xl p-8 mb-10 max-w-2xl mx-auto border border-gray-100">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Instrucciones</h3>
-                    <div class="space-y-4 text-left">
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 mt-1">
-                                <span class="text-rose-600 font-bold">1</span>
-                            </div>
-                            <p class="text-gray-600">Encuentra un lugar tranquilo sin interrupciones</p>
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-10 max-w-2xl mx-auto border border-gray-100">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Instrucciones</h3>
+                <div class="space-y-4 text-left">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-rose-600 font-bold">1</span>
                         </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0 mt-1">
-                                <span class="text-orange-600 font-bold">2</span>
-                            </div>
-                            <p class="text-gray-600">Responde con honestidad y confía en tu intuición</p>
+                        <p class="text-gray-600">Encuentra un lugar tranquilo sin interrupciones</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-orange-600 font-bold">2</span>
                         </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 mt-1">
-                                <span class="text-rose-600 font-bold">3</span>
-                            </div>
-                            <p class="text-gray-600">Algunas preguntas tienen límite de tiempo</p>
+                        <p class="text-gray-600">Responde con honestidad y confía en tu intuición</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-rose-600 font-bold">3</span>
                         </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0 mt-1">
-                                <span class="text-orange-600 font-bold">4</span>
-                            </div>
-                            <p class="text-gray-600">Al finalizar, accede a tu análisis detallado</p>
+                        <p class="text-gray-600">Algunas preguntas tienen límite de tiempo</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-orange-600 font-bold">4</span>
                         </div>
+                        <p class="text-gray-600">Al finalizar, accede a tu análisis completo con pago único</p>
                     </div>
                 </div>
+            </div>
 
-                <button id="start-btn" class="btn-primary text-xl font-bold px-12 py-5 rounded-full inline-flex items-center gap-3 group">
-                    Comenzar Test
-                    <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-                    </svg>
+            <button onclick="startTest()" class="btn-primary text-xl font-bold px-12 py-5 rounded-full inline-flex items-center gap-3 group">
+                Comenzar Test
+                <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+            </button>
+
+            <div class="mt-6 text-sm text-gray-500 font-medium">⏱️ Duración estimada: 12-15 minutos</div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Test -->
+    <div id="test-screen" class="hidden pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-8">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-semibold text-gray-600">Pregunta <span id="current-question">1</span> de <span id="total-questions">15</span></span>
+                    <span id="timer" class="text-sm font-semibold text-rose-600 hidden"></span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                    <div id="progress-bar" class="progress-bar h-full gradient-bg" style="width: 6.67%"></div>
+                </div>
+            </div>
+
+            <div id="question-container" class="fade-in bg-white rounded-2xl shadow-xl p-10 border border-gray-100"></div>
+
+            <div class="mt-8 flex justify-between items-center">
+                <button onclick="previousQuestion()" id="prev-btn" class="px-6 py-3 rounded-full border-2 border-gray-300 text-gray-700 font-bold hover:border-gray-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    ← Anterior
                 </button>
-
-                <div class="mt-6 text-sm text-gray-500 font-medium">⏱️ Duración estimada: 12-15 minutos</div>
+                <button onclick="nextQuestion()" id="next-btn" class="btn-primary px-8 py-3 rounded-full font-bold disabled:opacity-50 disabled:cursor-not-allowed">
+                    Siguiente →
+                </button>
             </div>
         </div>
+    </div>
 
-        <!-- Pantalla de Test -->
-        <div id="test-screen" class="hidden pt-32 pb-20 px-6">
-            <div class="max-w-4xl mx-auto">
-                <div class="mb-8">
-                    <div class="flex justify-between items-center mb-2">
-                        <span class="text-sm font-semibold text-gray-600">Pregunta <span id="current-question">1</span> de <span id="total-questions">15</span></span>
-                        <span id="timer" class="text-sm font-semibold text-rose-600 hidden"></span>
-                    </div>
-                    <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-                        <div id="progress-bar" class="progress-bar h-full gradient-bg" style="width: 6.67%"></div>
-                    </div>
-                </div>
-
-                <div id="question-container" class="fade-in bg-white rounded-2xl shadow-xl p-10 border border-gray-100"></div>
-
-                <div class="mt-8 flex justify-between items-center">
-                    <button id="prev-btn" class="px-6 py-3 rounded-full border-2 border-gray-300 text-gray-700 font-bold hover:border-gray-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
-                        ← Anterior
-                    </button>
-                    <button id="next-btn" class="btn-primary px-8 py-3 rounded-full font-bold disabled:opacity-50 disabled:cursor-not-allowed">
-                        Siguiente →
-                    </button>
-                </div>
+    <!-- MODAL DE PAGO -->
+    <div id="payment-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay">
+        <div class="modal-content bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            
+            <div class="gradient-bg text-white p-8 rounded-t-3xl text-center">
+                <div class="text-6xl mb-4">🎉</div>
+                <h2 class="text-4xl font-black mb-2">¡Test Completado!</h2>
+                <p class="text-lg opacity-90">Tu análisis personalizado está listo</p>
             </div>
-        </div>
 
-        <!-- MODAL/POPUP DE PAGO -->
-        <div id="payment-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay">
-            <div class="modal-content bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-                
-                <!-- Header del Modal -->
-                <div class="gradient-bg text-white p-8 rounded-t-3xl text-center">
-                    <div class="text-6xl mb-4">🎉</div>
-                    <h2 class="text-4xl font-black mb-2">¡Test Completado!</h2>
-                    <p class="text-lg opacity-90">Tu análisis personalizado está listo</p>
+            <div class="p-8">
+                <div class="bg-gradient-to-br from-rose-50 to-orange-50 rounded-2xl p-6 mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Vista Previa de tus Resultados</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-white/80 backdrop-blur rounded-xl p-4 text-center">
+                            <div class="text-3xl font-black gradient-text mb-1">??</div>
+                            <div class="text-xs text-gray-600">Puntuación Global</div>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur rounded-xl p-4 text-center">
+                            <div class="text-3xl font-black gradient-text mb-1">??</div>
+                            <div class="text-xs text-gray-600">Razonamiento</div>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur rounded-xl p-4 text-center">
+                            <div class="text-3xl font-black gradient-text mb-1">??</div>
+                            <div class="text-xs text-gray-600">Memoria</div>
+                        </div>
+                        <div class="bg-white/80 backdrop-blur rounded-xl p-4 text-center">
+                            <div class="text-3xl font-black gradient-text mb-1">??</div>
+                            <div class="text-xs text-gray-600">Atención</div>
+                        </div>
+                    </div>
+                    <div class="text-center text-sm text-gray-600 font-medium">🔒 Desbloquea tu análisis completo</div>
                 </div>
 
-                <!-- Contenido del Modal -->
-                <div class="p-8">
-                    <!-- Teaser de Resultados -->
-                    <div class="bg-gradient-to-br from-rose-50 to-orange-50 rounded-2xl p-6 mb-6">
-                        <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Vista Previa de tus Resultados</h3>
-                        <div class="grid grid-cols-2 gap-4 mb-4">
-                            <div class="bg-white/80 backdrop-blur rounded-xl p-4 text-center">
-                                <div class="text-3xl font-black gradient-text mb-1">??</div>
-                                <div class="text-xs text-gray-600">Puntuación Global</div>
-                            </div>
-                            <div class="bg-white/80 backdrop-blur rounded-xl p-4 text-center">
-                                <div class="text-3xl font-black gradient-text mb-1">??</div>
-                                <div class="text-xs text-gray-600">Razonamiento</div>
-                            </div>
-                            <div class="bg-white/80 backdrop-blur rounded-xl p-4 text-center">
-                                <div class="text-3xl font-black gradient-text mb-1">??</div>
-                                <div class="text-xs text-gray-600">Memoria</div>
-                            </div>
-                            <div class="bg-white/80 backdrop-blur rounded-xl p-4 text-center">
-                                <div class="text-3xl font-black gradient-text mb-1">??</div>
-                                <div class="text-xs text-gray-600">Atención</div>
-                            </div>
+                <div class="text-center mb-6">
+                    <div class="inline-block">
+                        <div class="text-sm text-gray-500 mb-2">Acceso único por solo</div>
+                        <div class="price-badge inline-flex items-baseline gap-2 px-6 py-3 gradient-bg text-white rounded-full">
+                            <span class="text-5xl font-black">$9.99</span>
+                            <span class="text-lg">USD</span>
                         </div>
-                        <div class="text-center text-sm text-gray-600 font-medium">
-                            🔒 Desbloquea tu análisis completo
-                        </div>
+                        <div class="text-sm text-gray-500 mt-2">Pago único • Sin suscripción</div>
                     </div>
+                </div>
 
-                    <!-- Precio -->
-                    <div class="text-center mb-6">
-                        <div class="inline-block">
-                            <div class="text-sm text-gray-500 mb-2">Acceso único por solo</div>
-                            <div class="price-badge inline-flex items-baseline gap-2 px-6 py-3 gradient-bg text-white rounded-full">
-                                <span class="text-5xl font-black">$9.99</span>
-                                <span class="text-lg">USD</span>
-                            </div>
-                            <div class="text-sm text-gray-500 mt-2">Pago único • Sin suscripción</div>
-                        </div>
-                    </div>
-
-                    <!-- Beneficios -->
-                    <div class="bg-gray-50 rounded-2xl p-6 mb-6">
-                        <h4 class="font-bold text-gray-900 mb-4 text-center">Incluye:</h4>
-                        <div class="space-y-3">
-                            <div class="flex items-center gap-3">
-                                <svg class="w-6 h-6 checkmark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                <span class="text-gray-700">Análisis detallado de tus 5 áreas cognitivas</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <svg class="w-6 h-6 checkmark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                <span class="text-gray-700">Plan de acción personalizado con ejercicios específicos</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <svg class="w-6 h-6 checkmark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                <span class="text-gray-700">Comparación con perfiles de alto rendimiento</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <svg class="w-6 h-6 checkmark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                <span class="text-gray-700">Recomendaciones de cursos y recursos</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <svg class="w-6 h-6 checkmark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
-                                </svg>
-                                <span class="text-gray-700">Acceso de por vida a tus resultados</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Botones de Acción -->
-                    <div class="space-y-4">
-                        <button id="payment-btn" class="btn-primary w-full text-xl font-bold py-5 rounded-full flex items-center justify-center gap-2 group">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                <div class="bg-gray-50 rounded-2xl p-6 mb-6">
+                    <h4 class="font-bold text-gray-900 mb-4 text-center">Incluye:</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
                             </svg>
-                            Desbloquear Resultados
-                        </button>
-                        
-                        <div class="flex items-center justify-center gap-4 text-gray-400 text-sm">
-                            <div class="flex items-center gap-1">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
-                                </svg>
-                                <span>Pago Seguro</span>
-                            </div>
-                            <span>•</span>
-                            <span>SSL Encriptado</span>
-                            <span>•</span>
-                            <span>Garantía 30 días</span>
+                            <span class="text-gray-700">Análisis detallado de tus 5 áreas cognitivas</span>
                         </div>
-                    </div>
-
-                    <!-- Logos de Medios de Pago -->
-                    <div class="mt-6 pt-6 border-t border-gray-200">
-                        <div class="text-center text-xs text-gray-500 mb-3">Aceptamos:</div>
-                        <div class="flex justify-center items-center gap-4 flex-wrap">
-                            <div class="text-2xl">💳</div>
-                            <div class="text-2xl">💰</div>
-                            <div class="text-2xl">🏦</div>
-                            <span class="text-sm text-gray-600 font-medium">Visa • Mastercard • PayPal • Stripe</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Pantalla de Resultados (Solo se muestra después del pago) -->
-        <div id="results-screen" class="hidden pt-32 pb-20 px-6">
-            <div class="max-w-4xl mx-auto text-center fade-in">
-                <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white/60 backdrop-blur-sm border border-rose-100 shadow-sm">
-                    <span class="text-lg">🎉</span>
-                    <span class="text-sm font-semibold text-gray-700">Evaluación completada</span>
-                </div>
-
-                <h1 class="text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-6 tracking-tight">
-                    Tu Perfil de<br>
-                    <span class="gradient-text">Productividad</span>
-                </h1>
-
-                <p class="text-xl text-gray-500 mb-12 max-w-2xl mx-auto">
-                    Hemos analizado tus respuestas y creado un perfil personalizado basado en tus fortalezas cognitivas.
-                </p>
-
-                <div class="bg-white rounded-2xl shadow-xl p-12 mb-10 border border-gray-100">
-                    <div class="flex flex-col items-center mb-8">
-                        <div class="relative w-48 h-48 mb-6">
-                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 200 200">
-                                <circle cx="100" cy="100" r="90" fill="none" stroke="#f3f4f6" stroke-width="12"/>
-                                <circle id="score-circle" cx="100" cy="100" r="90" fill="none" stroke="url(#gradient)" stroke-width="12" stroke-dasharray="565.48" stroke-dashoffset="141.37" stroke-linecap="round"/>
-                                <defs>
-                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:1" />
-                                        <stop offset="100%" style="stop-color:#f97316;stop-opacity:1" />
-                                    </linearGradient>
-                                </defs>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
                             </svg>
-                            <div class="absolute inset-0 flex flex-col items-center justify-center">
-                                <div id="final-score" class="text-6xl font-black gradient-text">85</div>
-                                <div class="text-sm font-semibold text-gray-500 mt-1">de 100</div>
-                            </div>
+                            <span class="text-gray-700">Plan de acción personalizado</span>
                         </div>
-                        <h3 class="text-3xl font-bold text-gray-900 mb-2">Excelente Potencial</h3>
-                        <p class="text-gray-500 max-w-md">Tu perfil indica capacidades cognitivas por encima del promedio.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
-                        <div class="text-left">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-gray-900">🧠 Razonamiento</span>
-                                <span id="reasoning-score" class="font-bold text-rose-600">90%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div id="reasoning-bar" class="gradient-bg h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-                            </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Comparación con perfiles de alto rendimiento</span>
                         </div>
-
-                        <div class="text-left">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-gray-900">💾 Memoria</span>
-                                <span id="memory-score" class="font-bold text-orange-600">78%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div id="memory-bar" class="gradient-bg h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-                            </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Recomendaciones personalizadas</span>
                         </div>
-
-                        <div class="text-left">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-gray-900">👁️ Atención</span>
-                                <span id="attention-score" class="font-bold text-rose-600">85%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div id="attention-bar" class="gradient-bg h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <div class="text-left">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="font-bold text-gray-900">⏰ Hábitos</span>
-                                <span id="habits-score" class="font-bold text-orange-600">82%</span>
-                            </div>
-                            <div class="w-full bg-gray-200 rounded-full h-3">
-                                <div id="habits-bar" class="gradient-bg h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-                            </div>
+                        <div class="flex items-center gap-3">
+                            <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span class="text-gray-700">Acceso de por vida a tus resultados</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-xl p-8 mb-10 border border-gray-100 text-left">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">📋 Tus Próximos Pasos</h3>
-                    <div class="space-y-4" id="recommendations"></div>
-                </div>
-
-                <div class="gradient-bg rounded-2xl p-10 text-white shadow-2xl">
-                    <h3 class="text-3xl font-bold mb-4">¿Listo para Profundizar?</h3>
-                    <p class="text-lg opacity-90 mb-6">Accede a nuestro programa completo con seguimiento personalizado y coaching 1-a-1.</p>
-                    <button class="bg-white text-rose-600 px-10 py-4 rounded-full font-black text-lg hover:shadow-2xl hover:-translate-y-1 transition-all">
-                        Explorar Plan Premium
+                <div class="space-y-4">
+                    <button onclick="processPayment()" class="btn-primary w-full text-xl font-bold py-5 rounded-full flex items-center justify-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        Desbloquear Resultados
                     </button>
+                    
+                    <div class="flex items-center justify-center gap-4 text-gray-400 text-sm">
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            <span>Pago Seguro</span>
+                        </div>
+                        <span>•</span>
+                        <span>SSL Encriptado</span>
+                        <span>•</span>
+                        <span>Garantía 30 días</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <div class="text-center text-xs text-gray-500 mb-3">Aceptamos:</div>
+                    <div class="flex justify-center items-center gap-4 flex-wrap">
+                        <div class="text-2xl">💳</div>
+                        <div class="text-2xl">💰</div>
+                        <div class="text-2xl">🏦</div>
+                        <span class="text-sm text-gray-600 font-medium">Visa • Mastercard • PayPal</span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Pantalla de Resultados -->
+    <div id="results-screen" class="hidden pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white/60 backdrop-blur-sm border border-rose-100 shadow-sm">
+                <span class="text-lg">🎉</span>
+                <span class="text-sm font-semibold text-gray-700">Evaluación completada</span>
+            </div>
+
+            <h1 class="text-5xl md:text-6xl font-black text-gray-900 leading-tight mb-6 tracking-tight">
+                Tu Perfil de<br>
+                <span class="gradient-text">Productividad</span>
+            </h1>
+
+            <p class="text-xl text-gray-500 mb-12 max-w-2xl mx-auto">
+                Hemos analizado tus respuestas y creado un perfil personalizado basado en tus fortalezas cognitivas.
+            </p>
+
+            <div class="bg-white rounded-2xl shadow-xl p-12 mb-10 border border-gray-100">
+                <div class="flex flex-col items-center mb-8">
+                    <div class="relative w-48 h-48 mb-6">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 200 200">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#f3f4f6" stroke-width="12"/>
+                            <circle id="score-circle" cx="100" cy="100" r="90" fill="none" stroke="url(#gradient)" stroke-width="12" stroke-dasharray="565.48" stroke-dashoffset="141.37" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#f43f5e;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#f97316;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div id="final-score" class="text-6xl font-black gradient-text">85</div>
+                            <div class="text-sm font-semibold text-gray-500 mt-1">de 100</div>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">Excelente Potencial</h3>
+                    <p class="text-gray-500 max-w-md">Tu perfil indica capacidades cognitivas por encima del promedio.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+                    <div class="text-left">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-gray-900">🧠 Razonamiento</span>
+                            <span id="reasoning-score" class="font-bold text-rose-600">90%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div id="reasoning-bar" class="gradient-bg h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-left">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-gray-900">💾 Memoria</span>
+                            <span id="memory-score" class="font-bold text-orange-600">78%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div id="memory-bar" class="gradient-bg h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-left">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-gray-900">👁️ Atención</span>
+                            <span id="attention-score" class="font-bold text-rose-600">85%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div id="attention-bar" class="gradient-bg h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-left">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-gray-900">⏰ Hábitos</span>
+                            <span id="habits-score" class="font-bold text-orange-600">82%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div id="habits-bar" class="gradient-bg h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-10 border border-gray-100 text-left">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">📋 Tus Próximos Pasos</h3>
+                <div class="space-y-4" id="recommendations"></div>
+            </div>
+
+            <div class="gradient-bg rounded-2xl p-10 text-white shadow-2xl">
+                <h3 class="text-3xl font-bold mb-4">¿Listo para Profundizar?</h3>
+                <p class="text-lg opacity-90 mb-6">Accede a nuestro programa completo con seguimiento personalizado.</p>
+                <button class="bg-white text-rose-600 px-10 py-4 rounded-full font-black text-lg hover:shadow-2xl hover:-translate-y-1 transition-all">
+                    Explorar Plan Premium
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // BANCO DE PREGUNTAS
         const questions = [
             {
                 id: 1,
@@ -528,4 +491,396 @@
                 ],
                 correct: 'A',
                 timeLimit: 25
-            },]
+            },
+            {
+                id: 6,
+                category: 'memory',
+                question: '¿Cuál de estas palabras NO estaba en la lista anterior?',
+                subtitle: 'Lista: CASA - PERRO - LIBRO - MESA',
+                options: [
+                    { value: 'A', label: 'CASA' },
+                    { value: 'B', label: 'GATO' },
+                    { value: 'C', label: 'LIBRO' },
+                    { value: 'D', label: 'MESA' }
+                ],
+                correct: 'B',
+                timeLimit: 20
+            },
+            {
+                id: 7,
+                category: 'attention',
+                question: '¿Cuántas veces aparece la letra "E"?',
+                subtitle: 'EXCELLENT PERFORMANCE REQUIRES PERSISTENCE',
+                options: [
+                    { value: 'A', label: '7' },
+                    { value: 'B', label: '8' },
+                    { value: 'C', label: '9' },
+                    { value: 'D', label: '10' }
+                ],
+                correct: 'C',
+                timeLimit: 20
+            },
+            {
+                id: 8,
+                category: 'attention',
+                question: 'Identifica el COLOR de la palabra (no lo que dice):',
+                subtitle: '<span class="text-red-600 text-4xl font-black">AZUL</span>',
+                options: [
+                    { value: 'A', label: 'Azul' },
+                    { value: 'B', label: 'Rojo' },
+                    { value: 'C', label: 'Verde' },
+                    { value: 'D', label: 'Amarillo' }
+                ],
+                correct: 'B',
+                timeLimit: 15
+            },
+            {
+                id: 9,
+                category: 'attention',
+                question: 'Encuentra el número diferente:',
+                subtitle: '888 888 888 808 888 888',
+                options: [
+                    { value: 'A', label: 'El primer 888' },
+                    { value: 'B', label: 'El 808' },
+                    { value: 'C', label: 'El último 888' },
+                    { value: 'D', label: 'Todos son iguales' }
+                ],
+                correct: 'B',
+                timeLimit: 15
+            },
+            {
+                id: 10,
+                category: 'problem',
+                question: 'Si llegas 15 minutos tarde a una reunión de 90 minutos y sales 10 minutos antes, ¿cuánto tiempo estuviste?',
+                options: [
+                    { value: 'A', label: '65 minutos' },
+                    { value: 'B', label: '75 minutos' },
+                    { value: 'C', label: '80 minutos' },
+                    { value: 'D', label: '85 minutos' }
+                ],
+                correct: 'A',
+                timeLimit: 50
+            },
+            {
+                id: 11,
+                category: 'habits',
+                question: '¿Con qué frecuencia planificas tus tareas del día siguiente?',
+                options: [
+                    { value: 'A', label: 'Siempre (todos los días)', points: 5 },
+                    { value: 'B', label: 'Frecuentemente (4-5 días/semana)', points: 4 },
+                    { value: 'C', label: 'A veces (2-3 días/semana)', points: 3 },
+                    { value: 'D', label: 'Rara vez o nunca', points: 1 }
+                ]
+            },
+            {
+                id: 12,
+                category: 'habits',
+                question: 'Cuando trabajas en una tarea importante, ¿cada cuánto revisas el teléfono?',
+                options: [
+                    { value: 'A', label: 'Nunca, lo dejo en modo avión', points: 5 },
+                    { value: 'B', label: 'Cada 30-60 minutos', points: 4 },
+                    { value: 'C', label: 'Cada 15-30 minutos', points: 2 },
+                    { value: 'D', label: 'Constantemente (cada 5-10 min)', points: 1 }
+                ]
+            },
+            {
+                id: 13,
+                category: 'habits',
+                question: '¿Cuántas horas de sueño duermes en promedio por noche?',
+                options: [
+                    { value: 'A', label: '7-9 horas', points: 5 },
+                    { value: 'B', label: '6-7 horas', points: 3 },
+                    { value: 'C', label: '5-6 horas', points: 2 },
+                    { value: 'D', label: 'Menos de 5 horas', points: 1 }
+                ]
+            },
+            {
+                id: 14,
+                category: 'habits',
+                question: '¿Tomas descansos regulares durante tu jornada laboral?',
+                options: [
+                    { value: 'A', label: 'Sí, cada 60-90 minutos', points: 5 },
+                    { value: 'B', label: 'A veces, cuando lo recuerdo', points: 3 },
+                    { value: 'C', label: 'Solo para comer', points: 2 },
+                    { value: 'D', label: 'No, trabajo sin parar', points: 1 }
+                ]
+            },
+            {
+                id: 15,
+                category: 'habits',
+                question: '¿Priorizas tus tareas según importancia y urgencia?',
+                options: [
+                    { value: 'A', label: 'Siempre, uso matrices o sistemas', points: 5 },
+                    { value: 'B', label: 'Generalmente sí', points: 4 },
+                    { value: 'C', label: 'A veces', points: 2 },
+                    { value: 'D', label: 'Rara vez', points: 1 }
+                ]
+            }
+        ];
+
+        const testState = {
+            currentQuestion: 0,
+            answers: {},
+            scores: {
+                reasoning: { correct: 0, total: 0 },
+                memory: { correct: 0, total: 0 },
+                attention: { correct: 0, total: 0 },
+                problem: { correct: 0, total: 0 },
+                habits: { points: 0, total: 0 }
+            },
+            timerInterval: null,
+            timeRemaining: 0
+        };
+
+        function startTest() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('test-screen').classList.remove('hidden');
+            document.getElementById('total-questions').textContent = questions.length;
+            loadQuestion(0);
+        }
+
+        function loadQuestion(index) {
+            const question = questions[index];
+            const container = document.getElementById('question-container');
+            
+            if (testState.timerInterval) clearInterval(testState.timerInterval);
+
+            testState.currentQuestion = index;
+            document.getElementById('current-question').textContent = index + 1;
+            const progress = ((index + 1) / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+
+            let html = `
+                <div class="mb-8">
+                    <div class="inline-block px-4 py-2 rounded-full bg-rose-50 text-rose-600 text-sm font-bold mb-4">
+                        ${getCategoryName(question.category)}
+                    </div>
+                    <h2 class="text-3xl font-black text-gray-900 mb-3">${question.question}</h2>
+                    ${question.subtitle ? `<p class="text-xl text-gray-600 font-mono">${question.subtitle}</p>` : ''}
+                </div>
+                <div class="space-y-4">
+            `;
+
+            question.options.forEach(option => {
+                const isSelected = testState.answers[question.id] === option.value;
+                html += `
+                    <div class="option-card ${isSelected ? 'selected' : ''} p-5 rounded-xl bg-gray-50" onclick="selectOption(${question.id}, '${option.value}')">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full border-2 ${isSelected ? 'border-rose-500 bg-rose-500' : 'border-gray-300'} flex items-center justify-center flex-shrink-0">
+                                <span class="${isSelected ? 'text-white font-bold' : 'text-gray-500'}">${option.value}</span>
+                            </div>
+                            <span class="text-lg text-gray-700 font-medium">${option.label}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+
+            if (question.timeLimit) {
+                startTimer(question.timeLimit);
+            } else {
+                document.getElementById('timer').classList.add('hidden');
+            }
+
+            updateButtons();
+        }
+
+        function selectOption(questionId, optionValue) {
+            testState.answers[questionId] = optionValue;
+            loadQuestion(testState.currentQuestion);
+        }
+
+        function nextQuestion() {
+            if (testState.currentQuestion < questions.length - 1) {
+                loadQuestion(testState.currentQuestion + 1);
+            } else {
+                finishTest();
+            }
+        }
+
+        function previousQuestion() {
+            if (testState.currentQuestion > 0) {
+                loadQuestion(testState.currentQuestion - 1);
+            }
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            prevBtn.disabled = testState.currentQuestion === 0;
+            
+            const currentQ = questions[testState.currentQuestion];
+            const hasAnswer = testState.answers[currentQ.id] !== undefined;
+            nextBtn.disabled = !hasAnswer;
+            
+            if (testState.currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'Finalizar →';
+            } else {
+                nextBtn.textContent = 'Siguiente →';
+            }
+        }
+
+        function startTimer(seconds) {
+            testState.timeRemaining = seconds;
+            const timerEl = document.getElementById('timer');
+            timerEl.classList.remove('hidden');
+            
+            function updateTimer() {
+                timerEl.textContent = `⏱️ ${testState.timeRemaining}s`;
+                if (testState.timeRemaining <= 0) {
+                    clearInterval(testState.timerInterval);
+                    nextQuestion();
+                }
+                testState.timeRemaining--;
+            }
+            
+            updateTimer();
+            testState.timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                'reasoning': '🧠 Razonamiento Lógico',
+                'memory': '💾 Memoria de Trabajo',
+                'attention': '👁️ Atención Sostenida',
+                'problem': '🔧 Resolución de Problemas',
+                'habits': '⏰ Hábitos de Productividad'
+            };
+            return names[category] || category;
+        }
+
+        function calculateScores() {
+            questions.forEach(q => {
+                const userAnswer = testState.answers[q.id];
+                
+                if (q.category === 'habits') {
+                    const option = q.options.find(o => o.value === userAnswer);
+                    if (option) {
+                        testState.scores.habits.points += option.points;
+                        testState.scores.habits.total += 5;
+                    }
+                } else {
+                    const category = q.category;
+                    if (!testState.scores[category]) {
+                        testState.scores[category] = { correct: 0, total: 0 };
+                    }
+                    testState.scores[category].total++;
+                    if (userAnswer === q.correct) {
+                        testState.scores[category].correct++;
+                    }
+                }
+            });
+        }
+
+        function finishTest() {
+            if (testState.timerInterval) clearInterval(testState.timerInterval);
+            
+            calculateScores();
+            
+            // Ocultar test y mostrar modal de pago
+            document.getElementById('test-screen').classList.add('hidden');
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        function processPayment() {
+            // AQUÍ INTEGRARÍAS STRIPE/PAYPAL
+            // Por ahora simulamos el pago exitoso
+            alert('Redirigiendo a pasarela de pago segura...');
+            
+            // Simular pago exitoso después de 2 segundos
+            setTimeout(() => {
+                showResults();
+            }, 2000);
+        }
+
+        function showResults() {
+            document.getElementById('payment-modal').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            
+            const reasoningScore = Math.round((testState.scores.reasoning.correct / testState.scores.reasoning.total) * 100);
+            const memoryScore = Math.round((testState.scores.memory.correct / testState.scores.memory.total) * 100);
+            const attentionScore = Math.round((testState.scores.attention.correct / testState.scores.attention.total) * 100);
+            const problemScore = testState.scores.problem.total > 0 ? Math.round((testState.scores.problem.correct / testState.scores.problem.total) * 100) : 0;
+            const habitsScore = Math.round((testState.scores.habits.points / testState.scores.habits.total) * 100);
+            
+            const globalScore = Math.round((reasoningScore + memoryScore + attentionScore + problemScore + habitsScore) / 5);
+            
+            document.getElementById('final-score').textContent = globalScore;
+            
+            setTimeout(() => {
+                document.getElementById('reasoning-score').textContent = reasoningScore + '%';
+                document.getElementById('reasoning-bar').style.width = reasoningScore + '%';
+                
+                document.getElementById('memory-score').textContent = memoryScore + '%';
+                document.getElementById('memory-bar').style.width = memoryScore + '%';
+                
+                document.getElementById('attention-score').textContent = attentionScore + '%';
+                document.getElementById('attention-bar').style.width = attentionScore + '%';
+                
+                document.getElementById('habits-score').textContent = habitsScore + '%';
+                document.getElementById('habits-bar').style.width = habitsScore + '%';
+            }, 500);
+            
+            const circumference = 2 * Math.PI * 90;
+            const offset = circumference - (globalScore / 100) * circumference;
+            document.getElementById('score-circle').style.strokeDashoffset = offset;
+            
+            generateRecommendations(reasoningScore, memoryScore, attentionScore, habitsScore);
+        }
+
+        function generateRecommendations(reasoning, memory, attention, habits) {
+            const container = document.getElementById('recommendations');
+            const recommendations = [];
+            
+            if (memory < 80) {
+                recommendations.push({
+                    icon: '🎯',
+                    title: 'Optimiza tu Memoria de Trabajo',
+                    text: 'Técnicas de chunking y recordatorios pueden mejorar tu retención en un 35%.',
+                    color: 'rose'
+                });
+            }
+            
+            if (habits < 75) {
+                recommendations.push({
+                    icon: '⚡',
+                    title: 'Implementa Bloques de Tiempo',
+                    text: 'Tu perfil se beneficiaría de sesiones de 90 minutos con descansos estratégicos.',
+                    color: 'orange'
+                });
+            }
+            
+            if (attention < 85) {
+                recommendations.push({
+                    icon: '🧘',
+                    title: 'Entrenamiento en Mindfulness',
+                    text: '10 minutos diarios pueden incrementar tu atención sostenida hasta un 40%.',
+                    color: 'rose'
+                });
+            }
+            
+            if (recommendations.length === 0) {
+                recommendations.push({
+                    icon: '🌟',
+                    title: '¡Excelente Desempeño!',
+                    text: 'Mantén tus rutinas actuales y considera técnicas avanzadas.',
+                    color: 'rose'
+                });
+            }
+            
+            container.innerHTML = recommendations.map(r => `
+                <div class="flex items-start gap-4 p-4 rounded-xl bg-${r.color}-50">
+                    <div class="text-3xl">${r.icon}</div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 mb-1">${r.title}</h4>
+                        <p class="text-sm text-gray-600">${r.text}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
